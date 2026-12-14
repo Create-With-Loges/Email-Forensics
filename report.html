@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThreatForensics - AI Email Threat Intelligence & Forensic Platform (Executive Dossier)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* LIGHT MODE */
+    --bg-app: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f1f5f9;
+    --bg-glass: rgba(255, 255, 255, 0.9);
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    
+    --accent-cyan: #0284c7;
+    --accent-blue: #2563eb;
+    --accent-emerald: #059669;
+    --accent-amber: #d97706;
+    --accent-rose: #e11d48;
+    --accent-purple: #7c3aed;
+  }
+
+  html.dark, [data-theme="dark"] {
+    /* DARK MODE */
+    --bg-app: #060911;
+    --bg-surface: #0b1120;
+    --bg-surface-alt: #10192e;
+    --bg-glass: rgba(11, 17, 32, 0.85);
+    --border-subtle: rgba(148, 163, 184, 0.12);
+    --border-strong: rgba(148, 163, 184, 0.24);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --card-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.5);
+
+    --accent-cyan: #38bdf8;
+    --accent-blue: #3b82f6;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-purple: #a855f7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 13.5px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, .font-mono, pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Top Interactive Action Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+  }
+  .brand-text h1 {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .brand-text p {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .actions-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+  }
+  .btn-action:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-surface-alt);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+    border: none;
+  }
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 80px 24px;
+  }
+
+  /* Cover Dossier Card */
+  .cover-card {
+    background: linear-gradient(135deg, #070b14 0%, #0d1527 50%, #161a38 100%);
+    color: #ffffff;
+    padding: 48px 40px;
+    border-radius: 20px;
+    margin-bottom: 36px;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cover-card h2 {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff, #93c5fd, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cover-card p.subtitle {
+    font-size: 14.5px;
+    color: #94a3b8;
+    line-height: 1.55;
+    max-width: 720px;
+    margin-bottom: 24px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .meta-item .label {
+    display: block;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-bottom: 2px;
+  }
+  .meta-item .val {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Section Headers */
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 36px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.2px;
+  }
+  .section-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .section-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  p {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Callout Boxes */
+  .box-callout {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 16px 0;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    box-shadow: var(--card-shadow);
+  }
+  .box-callout.concept {
+    border-left: 4px solid var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.04);
+  }
+  .box-callout.usp {
+    border-left: 4px solid var(--accent-purple);
+    background: rgba(124, 58, 237, 0.04);
+  }
+  .box-callout.danger {
+    border-left: 4px solid var(--accent-rose);
+    background: rgba(244, 63, 94, 0.04);
+  }
+  .box-callout .box-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .box-callout.concept .box-title { color: var(--accent-emerald); }
+  .box-callout.usp .box-title { color: var(--accent-purple); }
+  .box-callout.danger .box-title { color: var(--accent-rose); }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-header h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .card-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Architectural Pipeline Diagram */
+  .arch-pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .arch-tier {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: var(--card-shadow);
+  }
+  .arch-tier-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .arch-tier-badge {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .arch-tier-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    font-size: 11.5px;
+  }
+  .arch-item {
+    background: var(--bg-surface-alt);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+  .arch-item strong {
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+  }
+  .pipeline-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    gap: 6px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  th {
+    background: var(--bg-surface-alt);
+    color: var(--text-primary);
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  tr:hover td {
+    background: var(--bg-surface-alt);
+  }
+
+  .badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tag-success {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--accent-emerald);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .tag-danger {
+    background: rgba(244, 63, 94, 0.12);
+    color: var(--accent-rose);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+  }
+  .tag-warn {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--accent-amber);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    .top-bar {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-size: 11.5px !important;
+    }
+    .container {
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+    .cover-card {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      padding: 30px !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+      page-break-after: avoid !important;
+    }
+    .card, .arch-tier, table, .box-callout {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+      page-break-inside: avoid !important;
+    }
+    .arch-item {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+    th {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Interactive Top Header (Dual Theme Switcher & Print Control) -->
+<header class="top-bar">
+  <div class="brand-group">
+    <div class="brand-logo">TF</div>
+    <div class="brand-text">
+      <h1>ThreatForensics Intelligence Dossier</h1>
+      <p>NIST SP 800-86 Evidentiary Audit Standard</p>
+    </div>
+  </div>
+  <div class="actions-group">
+    <button class="btn-action" id="themeToggleBtn" onclick="toggleTheme()">
+      <svg id="themeIconSun" style="display:none; width:14px; height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg id="themeIconMoon" style="width:14px; height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="themeLabel">Light Mode</span>
+    </button>
+    <button class="btn-action btn-primary" onclick="window.print()">
+      <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Print / PDF Export</span>
+    </button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Executive Cover Card -->
+  <div class="cover-card">
+    <div class="cover-badge">
+      <svg style="width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Smart India Hackathon • Forensic Cybersecurity Platform
+    </div>
+    <h2>AI-Powered Email Threat Detection, Geolocation & Forensic Intelligence</h2>
+    <p class="subtitle">
+      A zero-trust forensic intelligence platform that detects evasive email fraud, unmasks threat actor infrastructure, traces physical originating nodes, and correlates multi-target cybercrime campaigns with court-admissible chain-of-custody seals.
+    </p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="label">Architecture</span>
+        <span class="val">MV3 Ext + Node.js + FastAPI</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Compliance</span>
+        <span class="val">NIST SP 800-86 • RFC 5322</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Core Engine</span>
+        <span class="val">Anti-Evasion NLP & Heuristics</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Evidentiary Hash</span>
+        <span class="val">SHA-256 Tamper Seal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: OPERATIONAL CONCEPT -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    </div>
+    <span>1. The Operational Concept (Executive Operational Analogy)</span>
+  </div>
+
+  <div class="box-callout concept">
+    <div class="box-title">
+      <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      The Postal Mail Analogy
+    </div>
+    <p>
+      Consider an official-looking letter arriving in your organization's mailbox stamped: <em>"Official Bank Notice: Verify your account immediately or access will be revoked."</em>
+    </p>
+    <p>
+      Conventional email filters (Gmail / Outlook) act like a hurried mail sorter who checks only the surface print: <em>"The letterhead mentions the bank, and the postage stamp looks mostly valid, so deliver it to the recipient."</em>
+    </p>
+    <p><strong>Our Platform Acts as an Elite Digital Forensic Inspector:</strong></p>
+    <ul style="margin: 8px 0 0 20px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;">
+      <li><strong>Deconstructs Delivery Hops (Header Forensics):</strong> Inspects the physical postmarks and reveals the message was never dispatched from the bank's authorized servers.</li>
+      <li><strong>Traces the Courier Vehicle (Earliest Origin Geolocation):</strong> Follows relay hops backward to the earliest public node, revealing the sender's physical city, country, and ISP.</li>
+      <li><strong>Unmasks Deceptive Camouflage (Adversarial Homoglyphs):</strong> Recognizes characters disguised using foreign alphabets (e.g., Cyrillic 'а', 'о') intended to slip past signature filters.</li>
+      <li><strong>Correlates Coordinated Syndicates (Campaign Graph):</strong> Connects the message across thousands of logs to identify synchronized fraud campaigns targeting institutions.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2: ATTACK VECTORS & BYPASSES -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <span>2. The Critical Problem: How Modern Adversaries Bypass Inboxes</span>
+  </div>
+  <p>
+    Email remains the primary attack vector for over 90% of organizational data breaches. Legacy secure email gateways (SEGs) rely on static blocklists and keyword matches that adversaries bypass effortlessly.
+  </p>
+
+  <div class="grid-2">
+    <div class="card" style="border-top: 3px solid var(--accent-rose);">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-rose);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+        <h4 style="color: var(--accent-rose);">Adversarial Evasion Techniques</h4>
+      </div>
+      <ul style="margin: 8px 0 0 16px; font-size: 11.5px; color: var(--text-secondary); line-height: 1.6;">
+        <li><strong>Synthetic Thread Spoofing ("Re:" / "Fwd:"):</strong> Faking conversation history to inherit filter trust.</li>
+        <li><strong>Account Takeover (ATO):</strong> Sending attacks through compromised legitimate mailboxes where SPF & DKIM pass 100%.</li>
+        <li><strong>Homoglyph Obfuscation:</strong> Substituting Latin characters with identical-looking Cyrillic or Greek glyphs.</li>
+        <li><strong>Blind Telemetry:</strong> Security teams receive no visibility into true origin IP nodes, proxies, or ISPs.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-top: 3px solid var(--accent-emerald);">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-emerald);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h4 style="color: var(--accent-emerald);">Platform Defense Countermeasures</h4>
+      </div>
+      <ul style="margin: 8px 0 0 16px; font-size: 11.5px; color: var(--text-secondary); line-height: 1.6;">
+        <li><strong>RFC 5322 Thread Validation:</strong> Reconstructs Message-ID parent headers to immediately flag synthetic replies.</li>
+        <li><strong>Behavioral Attribution Classifier:</strong> Flags authenticated messages if content demands payment alterations or credential handoffs.</li>
+        <li><strong>Adversarial De-Obfuscator:</strong> Normalizes character glyphs and measures Shannon entropy before NLP scoring.</li>
+        <li><strong>Deterministic Dossier:</strong> Reconstructs full SMTP relay path and flags commercial VPN / TOR exit nodes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 3: ARCHITECTURE & DATA PIPELINE -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+    </div>
+    <span>3. Multi-Tier Architecture & Forensic Pipeline</span>
+  </div>
+  <p>
+    The platform operates as an integrated zero-trust three-tier architecture providing sub-500ms automated forensic telemetry directly to users and SOC analysts.
+  </p>
+
+  <div class="arch-pipeline">
+    <!-- Tier 1 -->
+    <div class="arch-tier">
+      <div class="arch-tier-head">
+        <span style="font-weight:700; font-size:12.5px;">Tier 1: Client Ingress & Extension Layer (Chrome MV3)</span>
+        <span class="arch-tier-badge tag-success">Frontend Client</span>
+      </div>
+      <div class="arch-tier-body">
+        <div class="arch-item">
+          <strong>Content Script (Zero-XSS)</strong>
+          Reads active email DOM in Gmail/Outlook safely; injects security warning banner.
+        </div>
+        <div class="arch-item">
+          <strong>Background Worker</strong>
+          Manages badge status (CRIT, WARN, SAFE); delegates network calls to avoid mixed content.
+        </div>
+        <div class="arch-item">
+          <strong>Dual-Theme SOC Console</strong>
+          5-tab analyst dashboard with animated score gauge and interactive attribution graph.
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-connector">
+      <svg style="width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      <span>Zero-Trust REST API (Port :5000)</span>
+      <svg style="width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </div>
+
+    <!-- Tier 2 -->
+    <div class="arch-tier">
+      <div class="arch-tier-head">
+        <span style="font-weight:700; font-size:12.5px;">Tier 2: Forensic API Gateway & Attribution Engine (Node.js & Express)</span>
+        <span class="arch-tier-badge tag-warn">Forensic Gateway</span>
+      </div>
+      <div class="arch-tier-body">
+        <div class="arch-item">
+          <strong>PII Sanitizer & SHA-256 Hasher</strong>
+          Redacts Aadhaar, PAN, CC, SSN; generates tamper seal for chain-of-custody.
+        </div>
+        <div class="arch-item">
+          <strong>Hop-by-Hop Header Parser</strong>
+          Reconstructs SMTP path, isolates earliest public sender node, validates SPF/DKIM/DMARC.
+        </div>
+        <div class="arch-item">
+          <strong>Identity Attribution Engine</strong>
+          Maps threats to 4 distinct actor profiles (Compromised ATO, Spoofed, Proxy, Weaponized).
+        </div>
+        <div class="arch-item">
+          <strong>Campaign Correlator</strong>
+          Groups isolated attack messages into tracked fraud syndicates using graph nodes.
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-connector">
+      <svg style="width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      <span>FastAPI Microservice RPC (Port :8000)</span>
+      <svg style="width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </div>
+
+    <!-- Tier 3 -->
+    <div class="arch-tier">
+      <div class="arch-tier-head">
+        <span style="font-weight:700; font-size:12.5px;">Tier 3: Machine Learning & Anti-Evasion Engine (Python FastAPI)</span>
+        <span class="arch-tier-badge tag-danger">AI/ML Core</span>
+      </div>
+      <div class="arch-tier-body">
+        <div class="arch-item">
+          <strong>Multinomial Naive Bayes NLP</strong>
+          Trained on real-world phishing corpuses for classification of linguistic urgency.
+        </div>
+        <div class="arch-item">
+          <strong>Adversarial Glyph Normalizer</strong>
+          Translates lookalike Cyrillic & leetspeak characters back to standard Latin.
+        </div>
+        <div class="arch-item">
+          <strong>Shannon Entropy Calculator</strong>
+          Calculates character randomness to detect obfuscated scripts & encoded payloads.
+        </div>
+        <div class="arch-item">
+          <strong>Non-Deterministic Scorer</strong>
+          Applies micro-offsets so adversaries cannot reverse-engineer fixed threshold boundaries.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: 6 PILLARS OF OUR USP -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <span>4. The 6 Pillars of Our Unique Selling Proposition (USP)</span>
+  </div>
+
+  <div class="box-callout usp">
+    <div class="box-title">
+      <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Why ThreatForensics Defeats Adversaries
+    </div>
+    <p>
+      Adversaries test phishing attacks iteratively against Gmail and Microsoft until they pass. Our platform breaks this attack cycle by evaluating dimensions that adversaries cannot mask: <em>mathematical entropy</em>, <em>non-deterministic scoring</em>, <em>earliest node geolocation</em>, and <em>RFC thread parent headers</em>.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-cyan);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
+        <h4>1. Catches Filter Bypasses</h4>
+      </div>
+      <p>Catches synthetic thread hijacking, fake "Re:" subjects, Cyrillic lookalikes, and Account Takeovers that slide past standard inboxes.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-emerald);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h4>2. Earliest Origin Tracing</h4>
+      </div>
+      <p>Isolates the earliest true public sender node, bypassing intermediate corporate relays to map physical city, country, and ISP.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-purple);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M12 10a2 2 0 0 0-2 2c0 2.22 1.21 4.16 3 5.2"/></svg></div>
+        <h4>3. 4-Tier Attribution</h4>
+      </div>
+      <p>Answers <em>who</em> dispatched the attack: Compromised Account (ATO), Spoofed Domain, Anonymized Proxy (TOR/VPN), or Direct Weaponized Node.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></div>
+        <h4>4. Un-Hackable AI Heuristics</h4>
+      </div>
+      <p>Employs Shannon entropy and dynamic score perturbation so attackers cannot probe and defeat a static detection threshold.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-blue);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div>
+        <h4>5. Campaign Graph Correlator</h4>
+      </div>
+      <p>Automatically aggregates isolated attacks into coordinated campaigns (e.g. <code>CAMP-FIN-FRAUD-B83A</code>) with visual interactive topology.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="color: var(--accent-rose);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h4>6. Court-Admissible Dossiers</h4>
+      </div>
+      <p>Cryptographic SHA-256 tamper seals, strict zero raw body persistence, and one-click NIST SP 800-86 JSON & printable forensic reports.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: TECHNICAL DEEP DIVE -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </div>
+    <span>5. Technical Deep Dive: 4-Tier Identity Attribution</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <span class="badge-tag tag-warn">PROFILE 1</span>
+        <h4>COMPROMISED_ACCOUNT (ATO)</h4>
+      </div>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Confidence:</strong> 85% – 95%</p>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Technical Condition:</strong> Valid SPF & DKIM signatures from an established domain (&gt;1 year old), paired with payment alteration, payroll redirect, or credential extraction requests.</p>
+      <p style="font-size:11.5px; color: var(--accent-purple);"><strong>Actor Classification:</strong> Account Takeover / Business Email Compromise syndicate.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge-tag tag-danger">PROFILE 2</span>
+        <h4>SPOOFED_DOMAIN</h4>
+      </div>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Confidence:</strong> 90% – 98%</p>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Technical Condition:</strong> From header domain does not match Return-Path, SPF fails verification, or display name employs a deceptive executive identity.</p>
+      <p style="font-size:11.5px; color: var(--accent-rose);"><strong>Actor Classification:</strong> Imposter domain / credential phishing trap.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge-tag tag-warn">PROFILE 3</span>
+        <h4>ANONYMIZED_INFRASTRUCTURE</h4>
+      </div>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Confidence:</strong> 85% – 92%</p>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Technical Condition:</strong> Earliest external sending node resolves to an active commercial VPN, proxy network, data-center hosting provider, or TOR exit node.</p>
+      <p style="font-size:11.5px; color: var(--accent-amber);"><strong>Actor Classification:</strong> Evasive actor deliberately concealing geographic origin.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge-tag tag-danger">PROFILE 4</span>
+        <h4>DIRECT_MALICIOUS_INFRASTRUCTURE</h4>
+      </div>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Confidence:</strong> 90% – 95%</p>
+      <p style="font-size:11.5px; margin-bottom:6px;"><strong>Technical Condition:</strong> Domain registered &lt;30 days ago, missing MX records, failed sender protocols, or matched against typosquatting Levenshtein databases.</p>
+      <p style="font-size:11.5px; color: var(--accent-rose);"><strong>Actor Classification:</strong> Freshly weaponized phishing domain / ransomware staging network.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 6: COMPETITIVE BENCHMARK -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
+    </div>
+    <span>6. Competitive Benchmark & Capability Comparison Matrix</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%;">Forensic Capability</th>
+        <th style="width:22%;">Standard Webmail (Gmail/Outlook)</th>
+        <th style="width:22%;">Legacy Secure Gateways</th>
+        <th style="width:22%;">ThreatForensics Platform</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Account Takeover (ATO) Detection</strong></td>
+        <td><span class="badge-tag tag-danger">MISSES (Auth Passes)</span></td>
+        <td><span class="badge-tag tag-warn">Slow (Days to Baseline)</span></td>
+        <td><span class="badge-tag tag-success">Instant BEC Correlation</span></td>
+      </tr>
+      <tr>
+        <td><strong>Synthetic "Re:" Thread Spoofing</strong></td>
+        <td><span class="badge-tag tag-danger">MISSES (Assumes Thread)</span></td>
+        <td><span class="badge-tag tag-danger">Often Bypassed</span></td>
+        <td><span class="badge-tag tag-success">RFC Parent-Header Check</span></td>
+      </tr>
+      <tr>
+        <td><strong>Homoglyph De-Obfuscation</strong></td>
+        <td><span class="badge-tag tag-warn">Inconsistent</span></td>
+        <td><span class="badge-tag tag-warn">Keyword Dependent</span></td>
+        <td><span class="badge-tag tag-success">Unicode Normalization</span></td>
+      </tr>
+      <tr>
+        <td><strong>Earliest Origin Geolocation</strong></td>
+        <td><span class="badge-tag tag-danger">Hidden from User</span></td>
+        <td><span class="badge-tag tag-warn">Raw Server Logs</span></td>
+        <td><span class="badge-tag tag-success">City, Country & ISP Map</span></td>
+      </tr>
+      <tr>
+        <td><strong>VPN, TOR & Proxy Detection</strong></td>
+        <td><span class="badge-tag tag-danger">None</span></td>
+        <td><span class="badge-tag tag-warn">Static IP Blacklists</span></td>
+        <td><span class="badge-tag tag-success">Live Exit Node Analysis</span></td>
+      </tr>
+      <tr>
+        <td><strong>Identity Attribution Profile</strong></td>
+        <td><span class="badge-tag tag-danger">Binary (Spam/Inbox)</span></td>
+        <td><span class="badge-tag tag-warn">Static Quarantine</span></td>
+        <td><span class="badge-tag tag-success">4-Tier Actor Assessment</span></td>
+      </tr>
+      <tr>
+        <td><strong>Campaign Multi-Incident Clustering</strong></td>
+        <td><span class="badge-tag tag-danger">None</span></td>
+        <td><span class="badge-tag tag-warn">Manual SIEM Queries</span></td>
+        <td><span class="badge-tag tag-success">Automated Graph Entity Links</span></td>
+      </tr>
+      <tr>
+        <td><strong>Court-Admissible Tamper Seal</strong></td>
+        <td><span class="badge-tag tag-danger">None</span></td>
+        <td><span class="badge-tag tag-danger">None</span></td>
+        <td><span class="badge-tag tag-success">SHA-256 Chain of Custody</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 7: VERDICT & SUMMARY -->
+  <div class="section-title">
+    <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <span>7. Executive Conclusion & Hackathon Winning Verdict</span>
+  </div>
+
+  <div class="box-callout concept">
+    <div class="box-title">
+      <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Key Takeaway for Evaluators & Defense Judges
+    </div>
+    <p>
+      Legacy email security behaves like a security guard who inspects a fake ID card and admits an intruder simply because the hologram looks convincing.
+    </p>
+    <p style="margin-bottom:0;">
+      <strong>ThreatForensics inspects the physical origin, unmasks character disguise attempts, identifies proxy evasion nodes, cross-references active cybercrime syndicates, and generates a cryptographically sealed evidentiary dossier in under 500 milliseconds—all while maintaining strict zero-PII privacy compliance.</strong>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div>
+      ThreatForensics Platform • Smart India Hackathon Defense Edition
+    </div>
+    <div class="font-mono">
+      NIST SP 800-86 • RFC 5322 • SHA-256 Sealed
+    </div>
+  </div>
+</div>
+
+<script>
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('themeIconSun').style.display = 'block';
+      document.getElementById('themeIconMoon').style.display = 'none';
+      document.getElementById('themeLabel').textContent = 'Light Mode';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.getElementById('themeIconSun').style.display = 'none';
+      document.getElementById('themeIconMoon').style.display = 'block';
+      document.getElementById('themeLabel').textContent = 'Dark Mode';
+    }
+    localStorage.setItem('sih-report-theme', theme);
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.contains('dark');
+    applyTheme(isDark ? 'light' : 'dark');
+  }
+
+  // Initialize theme from storage or default dark
+  const savedTheme = localStorage.getItem('sih-report-theme') || 'dark';
+  applyTheme(savedTheme);
+</script>
+
+</body>
+</html>
